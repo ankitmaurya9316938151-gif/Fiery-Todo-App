@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple To-Do List</title>
+    <style>
+        /* A little bit of CSS to make it look clean */
+        body { font-family: sans-serif; max-width: 400px; margin: 40px auto; }
+        h1 { text-align: center; }
+        .task-form { display: flex; margin-bottom: 20px; }
+        .task-form input { flex: 1; padding: 10px; font-size: 16px; }
+        .task-form button { padding: 10px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+        ul { list-style-type: none; padding: 0; }
+        li { background: #f4f4f4; margin: 5px 0; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        a { color: white; background-color: #dc3545; padding: 5px 10px; text-decoration: none; border-radius: 3px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <h1>My To-Do List</h1>
+    
+    <form class="task-form" action="/add" method="POST">
+        <input type="text" name="task" placeholder="What do you need to do?" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task }}
+                <a href="/delete/{{ loop.index0 }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

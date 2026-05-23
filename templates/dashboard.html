@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block background_url %}https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?q=80&w=2000{% endblock %}
+
+{% block content %}
+    <h2>Command Center</h2>
+    
+    <form class="task-form" action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter new directive..." required>
+        <button type="submit">Execute</button>
+    </form>
+
+    <ul style="list-style-type: none; padding: 0;">
+        {% for task in tasks %}
+            <li>
+                {{ task }}
+                <a class="delete-btn" href="/delete/{{ loop.index0 }}">Terminate</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiery To-Do App</title>
+    <style>
+        /* Dark Theme Background Layout Base */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            color: #ffffff;
+            max-width: 600px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #121212;
+        }
+
+        /* Navigation Bar */
+        nav { 
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(5px);
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-bottom: 30px; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+        nav a { color: #ff9d00; text-decoration: none; margin: 0 15px; font-weight: bold; letter-spacing: 1px; transition: color 0.3s; }
+        nav a:hover { color: #ff3300; }
+
+        /* Fire Text Animation for Headings */
+        h1, h2 {
+            text-align: center;
+            color: #ff9d00;
+            animation: textFlicker 2s infinite alternate;
+        }
+
+        @keyframes textFlicker {
+            0%, 100% { text-shadow: 0 0 4px #ff3300, 0 0 10px #ff3300, 0 0 20px #ff8c00; }
+            50% { text-shadow: 0 0 4px #ff0000, 0 0 15px #ff4500, 0 0 25px #ffaa00; }
+        }
+
+        /* Fiery Animated Buttons */
+        button { 
+            padding: 10px 20px; 
+            background: linear-gradient(45deg, #ff0000, #ff7300); 
+            background-size: 200% 200%;
+            color: white; 
+            border: none; 
+            border-radius: 4px;
+            cursor: pointer; 
+            font-weight: bold;
+            animation: buttonGlow 3s ease infinite;
+        }
+        
+        @keyframes buttonGlow {
+            0% { background-position: 0% 50%; box-shadow: 0 0 10px #ff0000; }
+            50% { background-position: 100% 50%; box-shadow: 0 0 20px #ff7300; }
+            100% { background-position: 0% 50%; box-shadow: 0 0 10px #ff0000; }
+        }
+
+        /* Forms and Inputs */
+        .task-form { display: flex; margin-bottom: 20px; gap: 10px; }
+        input[type="text"], input[type="password"] { 
+            flex: 1; 
+            padding: 12px; 
+            font-size: 16px; 
+            background: rgba(42, 42, 42, 0.8);
+            color: white;
+            border: 1px solid #555;
+            border-radius: 4px;
+        }
+        input:focus { outline: none; border-color: #ff7300; }
+
+        /* Task List Styling */
+        li { 
+            background: rgba(30, 30, 30, 0.85);
+            backdrop-filter: blur(3px);
+            margin: 10px 0; 
+            padding: 15px; 
+            display: flex; 
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 5px;
+            border-left: 4px solid #ff3300;
+        }
+        .delete-btn { 
+            color: white; 
+            background-color: #dc3545; 
+            padding: 8px 12px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+        .delete-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body style="background-image: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85)), url('{% block background_url %}{% endblock %}');">
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/login">Login</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <div class="dynamic-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</body>
+</html>
